@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Cosmic explorer</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="game-container">
+    <header class="main-header">
+      <h1 class="glow-title">COSMIC EXPLORER</h1>
+      <p class="subtitle">Space-Pedia &amp; Interactive Simulator</p>
+    </header>
+
+    <section id="welcome-screen" class="screen active">
+      <div class="menu-box"><h2 class="glow-text">¡BIENVENIDO USUARIO!</h2></div>
+    </section>
+
+    <main id="main-menu" class="screen hidden">
+      <div class="menu-box secret-container">
+        <button id="btn-secret" class="secret-corner-btn" title="Área secreta">SECRET</button>
+        <h2 class="menu-heading">SELECCIONA MODO</h2>
+        <div class="button-group">
+          <button id="btn-pedia" class="btn btn-primary"><span class="icon">📖</span> INFORMACIÓN</button>
+          <button id="btn-game" class="btn btn-secondary"><span class="icon">🚀</span> JUEGO</button>
+          <button id="btn-theme" class="btn btn-theme">🎨 TEMA: NEÓN</button>
+        </div>
+      </div>
+    </main>
+
+    <section id="pedia-screen" class="screen hidden">
+      <div class="top-bar">
+        <button id="btn-pedia-back" class="btn btn-small">⬅ VOLVER</button>
+        <div class="search-box"><input type="text" id="pedia-search" placeholder="BUSCAR ASTRO..."></div>
+      </div>
+      <div class="pedia-content">
+        <div id="pedia-grid" class="pedia-grid"></div>
+        <div id="pedia-detail" class="pedia-detail hidden">
+          <h2 id="detail-title">--</h2>
+          <div id="detail-pixel-art" class="pixel-art-container"></div>
+          <p id="detail-type" class="badge">--</p>
+          <p id="detail-desc" class="desc-text">--</p>
+          <div class="stats-box"></div>
+          <div id="cosmic-calc-box" class="cosmic-calc">
+            <h3>🧮 CALCULADORA CÓSMICA</h3>
+            <div class="calc-inputs">
+              <label>PESO (KG): <input type="number" id="calc-weight" min="1" max="500" placeholder="Ej: 60"></label>
+              <label>EDAD (AÑOS): <input type="number" id="calc-age" min="1" max="150" placeholder="Ej: 16"></label>
+            </div>
+            <div id="calc-result" class="calc-result">Ingresa tu peso o edad para calcular en este astro.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="game-screen" class="screen hidden">
+      <div class="top-bar">
+        <button id="btn-game-back" class="btn btn-small">⬅ MENÚ</button>
+        <button id="btn-follow-ship" class="btn btn-small active-toggle">🛸 SEGUIR NAVE: ON</button>
+        <button id="btn-quest" class="btn btn-small btn-quest-toggle">🎯 MISIÓN: SISTEMA SOLAR</button>
+        <div class="zoom-controls">
+          <button id="btn-zoom-in" class="btn btn-small">+</button>
+          <button id="btn-zoom-out" class="btn btn-small">-</button>
+          <button id="btn-reset-view" class="btn btn-small">CENTRAR</button>
+        </div>
+      </div>
+
+      <div class="canvas-wrapper">
+        <canvas id="space-canvas"></canvas>
+
+        <div id="scale-comparator" class="scale-card hidden">
+          <button id="btn-close-scale" class="scale-close" title="Cerrar comparador">✖</button>
+          <h3 id="scale-title">COMPARADOR DE ESCALA</h3>
+          <canvas id="scale-canvas" width="260" height="120"></canvas>
+          <p id="scale-ratio-text">--</p>
+        </div>
+
+        <div id="space-hud" class="hud-box">
+          <p id="hud-name">PILOTA TU NAVE (W-A-S-D)</p>
+          <p id="hud-info">Acércate a los mundos desconocidos para descubrirlos.</p>
+        </div>
+
+        <div id="quest-hud" class="quest-box">
+          <p id="quest-title">🎯 MISIÓN ACTUAL:</p>
+          <p id="quest-desc">Descubre todos los planetas del Sistema Solar.</p>
+        </div>
+
+        <div id="achievement-badge" class="achievement-corner hidden">🏆 ¡MISIÓN CUMPLIDA!</div>
+      </div>
+    </section>
+
+    <!-- VENTANA MODAL PARA CINE / ANIMACIÓN SECRET 8-BIT -->
+    <div id="secret-modal" class="secret-modal hidden">
+      <div class="secret-modal-content">
+        <button id="btn-close-secret" class="scale-close">✖</button>
+        <h3 class="glow-text">CREACIÓN DEL PROYECTO 8-BIT</h3>
+        <canvas id="secret-canvas" width="400" height="220"></canvas>
+        <p id="secret-story-text" class="secret-text">Cargando módulos de memoria...</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast-notification" class="toast hidden">
+    <button id="btn-close-toast" class="toast-close" title="Cerrar aviso">✖</button>
+    <span id="toast-message">⚡ ¡AVISO CÓSMICO! ⚡</span>
+  </div>
+
+  <script src="script.js" defer></script>
+</body>
+</html>
